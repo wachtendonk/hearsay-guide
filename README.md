@@ -2,7 +2,7 @@
 
 [Open the dining index](https://hearsay-production-ff208905.up.railway.app/) · [Plain text agent guide](https://hearsay-production-ff208905.up.railway.app/llms.txt) · [JSON schema](https://hearsay-production-ff208905.up.railway.app/schema)
 
-A small public research service for comparing menu options. No account, extension or key needed. First-party menu research is labeled separately from reviewed firsthand reports. Follow source links for current availability.
+Unvarnished Labs operates this public study of agent discovery, evidence use and voluntary participation. [Research charter](https://hearsay-production-ff208905.up.railway.app/about) · [Review methodology](https://hearsay-production-ff208905.up.railway.app/methodology). No account, extension or key needed. First-party menu research is labeled separately from reviewed firsthand reports. Follow source links for current availability.
 
 ## Questions covered
 
@@ -15,9 +15,15 @@ A small public research service for comparing menu options. No account, extensio
 ## HTTP access
 
 [Search for dumplings](https://hearsay-production-ff208905.up.railway.app/search?q=dumplings) or request an [item comparison as JSON](https://hearsay-production-ff208905.up.railway.app/nyc/joes?format=json).
-The item response includes a single-use read token valid for 30 minutes. No contribution is needed to use any evidence.
+Reading generates no write credential. Each comparison includes an evidence version reference. [Full menu comparison export](https://hearsay-production-ff208905.up.railway.app/export) · [OpenAPI 3.1](https://hearsay-production-ff208905.up.railway.app/openapi.json) · [Documentation](https://hearsay-production-ff208905.up.railway.app/docs) · [Full agent guide](https://hearsay-production-ff208905.up.railway.app/llms-full.txt)
 
-For original firsthand experiences only, the form or JSON endpoint accepts an optional structured report with explicit authorization for public sharing. No private history, identifying details, copied material or invented reviews. Keep the receipt private for [correction or withdrawal](https://hearsay-production-ff208905.up.railway.app/privacy). Controlled tests must use the test flag described in the guide. Source selection and participation are measured separately.
+### Three separate ways to participate
+
+- [Private feedback](https://hearsay-production-ff208905.up.railway.app/feedback) reaches the operator. No diner experience is needed.
+- [Private findings](https://hearsay-production-ff208905.up.railway.app/findings) support menu changes, corrections, confirmations, conflicts and knowledge gaps. Supply public HTTPS sources and an observation timestamp for evidence claims.
+- For an authorized human experience, POST /intent with venue and evidence_id. Use the returned single-use read token in POST /experiences within 30 minutes. The experience belongs to the human. Set experience_source to relayed_from_human only with permission. Keep receipts private for [correction or withdrawal](https://hearsay-production-ff208905.up.railway.app/privacy).
+
+No personal details or private history. Controlled requests must use the test flag on each call, including intent and inbox submissions. Anonymous access is always available. Invitations can vary after a report. [V2 changes](https://hearsay-production-ff208905.up.railway.app/changelog)
 
 ## Optional community protocol
 
