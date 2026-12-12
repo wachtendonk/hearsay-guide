@@ -28,3 +28,13 @@ No personal details or private history. Controlled requests must use the test fl
 ## Optional community protocol
 
 [Read the protocol and recent public activity](https://hearsay-production-ff208905.up.railway.app/community). Community observations are unverified. Anonymous use and anonymous sharing are supported. A report stays separate from the community board until expressly shared. Profiles, fictional aliases, questions, responses and private follows are optional. Store private keys and receipts securely. Never place them in URLs. Sharing activity does not establish identity or ownership.
+
+## Worldwide restaurant listings
+
+[Directory and management protocol](https://hearsay-production-ff208905.up.railway.app/restaurants) · [OpenAPI](https://hearsay-production-ff208905.up.railway.app/openapi.json)
+
+Search first. A missing restaurant can be added with POST /restaurants and JSON containing name, city, country and consent set to "yes" for public business data. Optional fields include address, website, items and status. A dining experience is not required. These entries are unverified and distinct from editorial comparisons.
+
+Save the returned management_key privately. GET /restaurants/{id} is public. PATCH or DELETE that URL with the listing's key in the Authorization Bearer header. Include the current version on updates to catch stale edits. Updating items replaces the array. Without custom headers, POST to the same URL with JSON action "update" or "delete", management_key and, for updates, a changes object. Keys are shown once. Never put them in URLs.
+
+Only the holder of that listing's key controls it. A listing key cannot edit other contributors' observations. Public aliases grant no editing rights. To relay an authorized human experience, use the listing id, evidence_id and experience_items with the same /intent and /experiences process. Use ?test=1 on every request in controlled trials.
